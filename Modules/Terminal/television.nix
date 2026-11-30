@@ -36,10 +36,11 @@ in
         source = {
           command = [ "tv list-channels" ];
         };
-        preview = {
-          command = "bat -pn --color always \${TELEVISION_CONFIG:-\${XDG_CONFIG_HOME:-$HOME/.config}/television}/cable/{}.toml";
-          shell = "bash";
-        };
+        ui.preview_panel.hidden = true;
+        # preview = {
+          # command = "bat -pn --color always \${TELEVISION_CONFIG:-\${XDG_CONFIG_HOME:-$HOME/.config}/television}/cable/{}.toml";
+          # shell = "bash";
+        # };
         keybindings = {
           enter = "actions:channel-enter";
         };
@@ -47,8 +48,46 @@ in
           description = "Enter a television channel";
           command = "tv {}";
           mode = "execute";
+          # mode = "fork";
         };
       };
+
+      dirs = {
+        metadata = {
+          name = "directories";
+          description = "A channel to select from directories";
+          requirements = [ "fd" ];
+        };
+        source = {
+          command = [
+            {
+              name = "Default";
+              run = "fd -t d";
+            }
+            {
+              name = "Hidden";
+              run = "fd -t d --hidden";
+            }
+          ];
+        };
+        preview = {
+          command = "eza -la -T -L 1 --color=always --icons=always '{}'";
+        };
+        keybindings = {
+          shortcut = "f2";
+        };
+        actions.cd = {
+          description = "Open a shell in the selected directory";
+          command = "cd {} && $SHELL";
+          mode = "execute";
+        };
+        actions.goto_parent_dir = {
+          description = "Re-opens tv in the parent directory";
+          command = "tv dirs ..";
+          mode = "execute";
+        };
+      };
+
 
       # docs = {
       #   metadata = {
