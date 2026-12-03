@@ -183,7 +183,7 @@
       commonHmModules = [
         nixvim.homeModules.nixvim
         spicetify-nix.homeManagerModules.spicetify
-        hyprland.homeManagerModules.default
+        # hyprland.homeManagerModules.default
       ];
 
       commonNixOSModules = [
@@ -191,7 +191,7 @@
         matugen.nixosModules.default
         sops-nix.nixosModules.sops
         calmSDDM.nixosModules.default 
-        hyprland.nixosModules.default
+        # hyprland.nixosModules.default
       ];
 
       commonDarwinModules = [
