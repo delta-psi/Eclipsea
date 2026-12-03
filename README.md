@@ -12,6 +12,13 @@
 - As of now, it has mostly taken shape, but there's still plenty of construction to do. 
 - There is a quickshell config to go along with this (Eclipsea-Shell), with very little functionality. Eventually, that will get fleshed out as well, but that's on hold for a while. If you want a Caelestia inspired shell that does basically nothing, that is the shell for you! 
 
+# Contributing
+- If you like this repo, a star would be suuuuper cool of you 
+- If something is wonky or you have some sort of suggestion that you think would fit well, start or participate in a discussion
+    - If you want, you could try a pull request, but no promises I will merge it (I've also never done any PRs/merges before, so there's a good chance I bork something)
+- This is my personal flake, so if you want some sort if significant change, feel free to fork this repo and have fun with it!
+- I try to keep the files clean from too much dead code and keep things 
+
 # Installation
 - It's not a super well done config, but it gets the job done. Currently, there are three machine configs in this flake, for a laptop, a (matching) desktop, and a mac mini (server). 
     - The desktop does not include Eclipsea-Shell in it's config as of now, so it is free to be extended with your shell or bar of choice.  
