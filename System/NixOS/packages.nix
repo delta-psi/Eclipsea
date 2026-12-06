@@ -68,9 +68,7 @@
       slides
       pomo # or pom
       mpv
-
-
-      
+      # intel-media-driver
 
       sweet-nova
       # sweet # Deprecated because of a dead dependency

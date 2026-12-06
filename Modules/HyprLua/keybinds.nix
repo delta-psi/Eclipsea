@@ -161,7 +161,7 @@ in
 
     # Submaps
     (bind "${mod} + R" (dsp.submap "resize"))
-    (bind "${mod} + P" (dsp.submap "music"))
+    # (bind "${mod} + P" (dsp.submap "music"))
     (bind "${mod} + U" (dsp.submap "utilities"))
 
     # (bind "${mod} + F" (dsp.submap "window"))
