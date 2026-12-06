@@ -6,6 +6,7 @@
   programs.fish = {
     enable = true;
     interactiveShellInit = ''
+
       # Disbale greeting
       set fish_greeting
 
@@ -16,10 +17,7 @@
         end
       end
 
-      # if not set -q NVIM
-      #   fastfetch && echo
-      # end
-      
+      # Fastfetch only on first/only kitty instance
       if set -q KITTY_PID; and not set -q NVIM
         set -l marker "$XDG_RUNTIME_DIR/fastfetch-kitty-pid"
         if not test -f $marker; or not kill -0 (cat $marker) 2>/dev/null
@@ -27,6 +25,8 @@
           fastfetch && echo 
         end
       end
+
+      # ----- Functions -----
 
       function git_commit
         read --prompt "echo 'Commit Message: '" input
@@ -41,12 +41,15 @@
         mkdir -p $argv[1] && cd $argv[1]
       end
 
+      # ----- Integrations -----
+
       # Integrade zoxide
       zoxide init fish | source
 
       # Integrate pay-respects
       pay-respects fish | source
     '';
+
     shellAliases = {
       ls = "nu -c ls";
       la = "nu -c \"ls -a\"";
@@ -54,13 +57,9 @@
       hr = "hyprctl reload";
       qr = "qs -c Eclipsea-Shell kill && qs -d -c Eclipsea-Shell";
       ec = "cd ~/Configs/Eclipsea && tree -d";
-      # rebuild = "sudo nixos-rebuild switch --flake .#nu";
-      # rebuild = "nh os switch . -H ${machine}";
       rebuild = (if isDarwin then "nh darwin switch . -H ${machine}" else "nh os switch . -H ${machine}");
       build = "nh os boot . -H ${machine}";
-      # build = "sudo nixos-rebuild build --flake .#nu";
       clean = "nh clean all --keep 5 --keep-since 7d --optimise";
-      # f = "$(pay-respects fish)";
       wifi = "wifitui --theme=${config.xdg.configHome}/wifitui/matugen.toml";
       ww = "z Wallpapers && y";
       md = "music_download";
@@ -78,9 +77,9 @@
       # Projects & misc
       magpy = "cd ~/Projects/Magpy";
 
-    } // lib.optionalAttrs isDarwin {
+    # } // lib.optionalAttrs isDarwin {
       # MARI Server
-      restart-chat = "sudo launchctl unload /Library/LaunchDaemons/org.nixos.devzat.plist && sudo launchctl load /Library/LaunchDaemons/org.nixos.devzat.plist";
+      # restart-chat = "sudo launchctl unload /Library/LaunchDaemons/org.nixos.devzat.plist && sudo launchctl load /Library/LaunchDaemons/org.nixos.devzat.plist";
     };
 
   };

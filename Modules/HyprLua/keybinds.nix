@@ -81,6 +81,13 @@ in
 
     # Tools 
     (bind "${mod} + ALT + H" (dsp.exec "uwsm app -- hyprpicker --autocopy --format=hex"))
+    (bind "${mod} + P" (dsp.exec "screenshot screen save"))
+    (bind "${mod} + ALT + P" (dsp.exec "screenshot screen edit"))
+    (bind "${mod} + SHIFT + P" (dsp.exec "screenshot area save"))
+    (bind "${mod} + CONTROL + P" (dsp.exec "screenshot area edit"))
+
+
+
     # (bind "${mod} + P" (dsp.exec "grim -o \"$(hyprctl monitors -j | jq -r \'.[] | select(.focused) | .name\')\" - | satty -f - --copy-command wl-copy -o \"$HOME/Pictures/Screenshots/%Y%m%d_%H%M%S.png\"")) # Fullscreen screenshot with annotation
     # (bind "${mod} + P" (dsp.exec "grim -o $(hyprctl monitors -j | jq -r '.[] | select(.focused) | .name') - | satty -f - --early-exit --copy-command wl-copy -o $HOME/Pictures/Screenshots/%Y%m%d_%H%M%S.png"))
     # (bind "${mod} + SHIFT + P" (dsp.exec "grim -g "$(slurp)" - | satty -f - --copy-command wl-copy -o "$HOME/Pictures/Screenshots/%Y%m%d_%H%M%S.png"")) # Selected area screenshot with annotation
