@@ -4,6 +4,7 @@
     ./bat.nix
     ./btop.nix
     ./cava.nix
+    ./eza.nix
     ./kitty.nix
     ./fish.nix
     ./navi.nix

@@ -14,7 +14,7 @@ let
   vars = import ./variables.nix { inherit isLaptop config lib; };
   # shellToggle = if isLaptop then "hl.dispatch(hl.dsp.exec_cmd('${vars.customShellToggle}'))" else "hl.dispatch(hl.dsp.exec_cmd('${vars.noctaliaBarToggle}))";
 
-  args = { inherit lib lua vars isLaptop; };
+  args = { inherit lib lua vars isLaptop config; };
 
   configs = lib.mkMerge (map (f: import f args) [
     ./general.nix

@@ -5,7 +5,7 @@
 #   - Add Notifications for Hyprland Submap Activation
 # NEXT: Replace `uwsm -- ` with `app -- `
 
-{ lib, lua, vars, ... }:
+{ lib, lua, vars, config, ... }:
 
 let 
   mod = "SUPER";
@@ -81,6 +81,11 @@ in
 
     # Tools 
     (bind "${mod} + ALT + H" (dsp.exec "uwsm app -- hyprpicker --autocopy --format=hex"))
+    # (bind "${mod} + P" (dsp.exec "grim -o \"$(hyprctl monitors -j | jq -r \'.[] | select(.focused) | .name\')\" - | satty -f - --copy-command wl-copy -o \"$HOME/Pictures/Screenshots/%Y%m%d_%H%M%S.png\"")) # Fullscreen screenshot with annotation
+    # (bind "${mod} + P" (dsp.exec "grim -o $(hyprctl monitors -j | jq -r '.[] | select(.focused) | .name') - | satty -f - --early-exit --copy-command wl-copy -o $HOME/Pictures/Screenshots/%Y%m%d_%H%M%S.png"))
+    # (bind "${mod} + SHIFT + P" (dsp.exec "grim -g "$(slurp)" - | satty -f - --copy-command wl-copy -o "$HOME/Pictures/Screenshots/%Y%m%d_%H%M%S.png"")) # Selected area screenshot with annotation
+
+
 
     # Idle/Lock 
     (bind "${mod} + ALT + L" (dsp.exec "hyprlock"))

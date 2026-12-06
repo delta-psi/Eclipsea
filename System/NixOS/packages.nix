@@ -9,6 +9,8 @@
       })
       # nushell
       wl-clipboard
+      grim
+      slurp
       smassh
       # overskride
       # vesktop
