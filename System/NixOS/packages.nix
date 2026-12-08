@@ -34,7 +34,9 @@
       python313Packages.spotipyfree
       yt-dlp
       # beets
-      rmpc
+      # rmpc
+      inputs.rmpc.packages.${pkgs.stdenv.hostPlatform.system}.default
+      inputs.rmpc.packages.${pkgs.stdenv.hostPlatform.system}.rmpcd
       # mpd
       mpc
       deno
