@@ -14,19 +14,19 @@ in
     enable = true;
     enableFishIntegration = true;
     shellWrapperName = "y";
-    theme = {
-      manager = {
-        # Rounded ends for the hovered/selected line
-        sep_left = { 
-          open = ""; 
-          close = ""; 
-        };
-        sep_right = { 
-          open = ""; 
-          close = ""; 
-        };
-      };
-    };
+    # theme = {
+    #   manager = {
+    #     # Rounded ends for the hovered/selected line
+    #     sep_left = { 
+    #       open = ""; 
+    #       close = ""; 
+    #     };
+    #     sep_right = { 
+    #       open = ""; 
+    #       close = ""; 
+    #     };
+    #   };
+    # };
     settings = {
       mgr = {
         show_hidden = true;

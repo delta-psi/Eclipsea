@@ -85,8 +85,8 @@ in
     (bind "${mod} + ALT + P" (dsp.exec "screenshot screen edit"))
     (bind "${mod} + SHIFT + P" (dsp.exec "screenshot area save"))
     (bind "${mod} + CONTROL + P" (dsp.exec "screenshot area edit"))
-
-
+    (bind "${mod} + CONTROL + R" (dsp.exec "recorder screen"))
+    (bind "${mod} + SHIFT + R" (dsp.exec "recorder area"))
 
     # (bind "${mod} + P" (dsp.exec "grim -o \"$(hyprctl monitors -j | jq -r \'.[] | select(.focused) | .name\')\" - | satty -f - --copy-command wl-copy -o \"$HOME/Pictures/Screenshots/%Y%m%d_%H%M%S.png\"")) # Fullscreen screenshot with annotation
     # (bind "${mod} + P" (dsp.exec "grim -o $(hyprctl monitors -j | jq -r '.[] | select(.focused) | .name') - | satty -f - --early-exit --copy-command wl-copy -o $HOME/Pictures/Screenshots/%Y%m%d_%H%M%S.png"))

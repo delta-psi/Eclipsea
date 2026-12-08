@@ -11,6 +11,7 @@
       wl-clipboard
       grim
       slurp
+      wl-screenrec
       smassh
       # overskride
       # vesktop
