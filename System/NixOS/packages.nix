@@ -72,6 +72,7 @@
       pomo # or pom
       mpv
       # intel-media-driver
+      sqlite
 
       sweet-nova
       # sweet # Deprecated because of a dead dependency
