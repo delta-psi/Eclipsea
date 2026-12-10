@@ -27,7 +27,7 @@
     "matugen/templates/qutebrowser.py".text = builtins.readFile ./Templates/qutebrowser.py;
     "matugen/templates/vscode-colors".text = builtins.readFile ./Templates/vscode-colors;
     "matugen/templates/vscode-colors.json".text = builtins.readFile ./Templates/vscode-colors.json;
-    # "matugen/templates/neovim-colors.vim".text = builtins.readFile ./Templates/neovim-colors.vim;
+    "matugen/templates/nvim-colors.json".text = builtins.readFile ./Templates/nvim-colors.json;
     "matugen/templates/zathurarc-colors".text = builtins.readFile ./Templates/zathurarc-colors;
 
     "matugen/post-hook-scripts/gtk-themes-reload.sh" = {

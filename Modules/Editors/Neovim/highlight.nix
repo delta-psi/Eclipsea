@@ -9,11 +9,11 @@
     # };
 
     # Core variable groups
-    "@variable"                 = { fg = "#ff7eb6"; }; # or your chosen color
-    "@variable.member"          = { fg = "#bbbbbb"; }; #ff29ff, #cdcdcd, #adebb3, #99fb98
-    "Identifier"                = { fg = "#ff7eb6"; }; #ff7eb6
-    "@string"                   = { fg = "#be95ff"; italic = true; };
-    "@number"                   = { fg = "#83cfff"; };
+    # "@variable"                 = { fg = "#ff7eb6"; }; # or your chosen color
+    # "@variable.member"          = { fg = "#bbbbbb"; }; #ff29ff, #cdcdcd, #adebb3, #99fb98
+    # "Identifier"                = { fg = "#ff7eb6"; }; #ff7eb6
+    # "@string"                   = { fg = "#be95ff"; italic = true; };
+    # "@number"                   = { fg = "#83cfff"; };
 
     ## Keywords (if they're also showing #d0d0d0) #cdcdd0, #bbb6b4
     ## "@keyword"                    = { fg = "#ff7eb6"; };
@@ -23,14 +23,14 @@
 
     # Nix-specific (since you're in a Nix config)
     ## "@variable.nix"               = { fg = "#78a9ff"; };
-    "@string.special.path.nix"  = { fg = "#be95ff"; };
+    # "@string.special.path.nix"  = { fg = "#be95ff"; };
 
     # Punctuation
-    "@punctuation.bracket"      = { fg = "#3ddbd9"; };
-    "@punctuation.delimiter"    = { fg = "#3ddbd9"; };
+    # "@punctuation.bracket"      = { fg = "#3ddbd9"; };
+    # "@punctuation.delimiter"    = { fg = "#3ddbd9"; };
 
     # Operators
-    "@operator"                 = { fg = "#78a9ff"; }; #86aeda
+    # "@operator"                 = { fg = "#78a9ff"; }; #86aeda
 
     # Core windows
     "Normal"                    = { bg = "NONE"; };
@@ -81,7 +81,7 @@
 
     # Render-Latex
     "Conceal"                   = { bg = "NONE"; };
-    "Special"                   = { fg = "#ff7eb6"; };
+    # "Special"                   = { fg = "#ff7eb6"; };
     # "RenderLatexMath"           = { fg = "None"; };
     # "RenderLatexInline"         = { fg = "None"; };
     # "@markup.math.latex"        = { fg = "NONE"; }; 

@@ -1,5 +1,5 @@
 
-{ pkgs, lib, ... }:
+{ pkgs, lib, config, ... }:
 
 # TODO: 
 # - Go through each submodule/plugin one by one and polish each configuration
@@ -47,8 +47,8 @@
       performance.byteCompileLua.enable = true;
     }
     (import ./autocommands.nix)
-    (import ./colorscheme.nix)
-    (import ./extra-configs.nix { inherit pkgs; })
+    # (import ./colorscheme.nix)
+    (import ./extra-configs.nix { inherit pkgs config; })
     (import ./highlight.nix)
     (import ./keymaps.nix)
     (import ./options.nix)

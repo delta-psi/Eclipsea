@@ -27,9 +27,8 @@ let
     src = pkgs.fetchFromGitHub {
       owner = "Senal-D-A-Gunaratna";
       repo = "matugen.nvim";
-      rev = "REPLACE_WITH_COMMIT";
-      hash = "REPLACE_WITH_HASH";
-    };
+      rev = "8e42f63f9da5013f824a3bef106d4863b844377f";
+      hash = "sha256-GcxtY4IFgr5W1/ICquM6gnNQVB6yOQOmicsknwms3/c=";    };
   };
 in
 {
