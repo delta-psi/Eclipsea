@@ -27,7 +27,7 @@
     "matugen/templates/qutebrowser.py".text = builtins.readFile ./Templates/qutebrowser.py;
     "matugen/templates/vscode-colors".text = builtins.readFile ./Templates/vscode-colors;
     "matugen/templates/vscode-colors.json".text = builtins.readFile ./Templates/vscode-colors.json;
-    "matugen/templates/neovim-colors.vim".text = builtins.readFile ./Templates/neovim-colors.vim;
+    # "matugen/templates/neovim-colors.vim".text = builtins.readFile ./Templates/neovim-colors.vim;
     "matugen/templates/zathurarc-colors".text = builtins.readFile ./Templates/zathurarc-colors;
 
     "matugen/post-hook-scripts/gtk-themes-reload.sh" = {
@@ -180,10 +180,15 @@
       input_path = '${config.xdg.configHome}/matugen/templates/wifitui.toml'
       output_path = '${config.xdg.configHome}/wifitui/matugen.toml'
 
-      [templates.nvim]
-      input_path = '${config.xdg.configHome}/matugen/templates/neovim-colors.vim'
-      output_path = '${config.xdg.configHome}/nvim/colors/matugen.vim'
-      post_hook = 'pkill -SIGUSR1 nvim'
+      [templates.neovim]
+      input_path = "${config.xdg.configHome}/matugen/templates/nvim-colors.json"
+      output_path = "${config.xdg.configHome}/matugen/themes/nvim-colors.json"
+      post_hook = "pkill -SIGUSR1 nvim"
+
+      # [templates.nvim]
+      # input_path = '${config.xdg.configHome}/matugen/templates/neovim-colors.vim'
+      # output_path = '${config.xdg.configHome}/nvim/colors/matugen.vim'
+      # post_hook = 'pkill -SIGUSR1 nvim'
 
       [templates.zen-userchrome]
       input_path = '${config.xdg.configHome}/matugen/templates/zen-userChrome.css'
