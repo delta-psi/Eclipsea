@@ -48,6 +48,7 @@
     }
     (import ./autocommands.nix)
     # (import ./colorscheme.nix)
+    (import ./matugen-lualine.nix)
     (import ./extra-configs.nix { inherit pkgs config; })
     (import ./highlight.nix)
     (import ./keymaps.nix)

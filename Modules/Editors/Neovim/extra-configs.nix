@@ -30,6 +30,28 @@ let
       rev = "8e42f63f9da5013f824a3bef106d4863b844377f";
       hash = "sha256-GcxtY4IFgr5W1/ICquM6gnNQVB6yOQOmicsknwms3/c=";    };
   };
+
+  matugen-overrides = pkgs.writeTextDir "transparent.lua" ''
+    return function(c, hl)
+      -- Snacks explorer, picker and inputs
+      hl("NormalFloat",       { fg = c.on_surface, bg = "NONE" })
+      hl("FloatBorder",       { fg = c.primary, bg = "NONE" })
+      hl("FloatTitle",        { fg = c.primary, bg = "NONE", bold = true })
+      hl("SnacksNormal",      { fg = c.on_surface, bg = "NONE" })
+      hl("SnacksNormalNC",    { fg = c.on_surface_variant, bg = "NONE" })
+      hl("SnacksBorder",      { fg = c.outline_variant, bg = "NONE" })
+      hl("SnacksPickerBorder",{ fg = c.primary, bg = "NONE" })
+      hl("SnacksPickerTitle", { fg = c.primary, bg = "NONE", bold = true })
+      hl("SnacksInputNormal", { fg = c.on_surface, bg = "NONE" })
+      hl("SnacksInputBorder", { fg = c.primary, bg = "NONE" })
+      hl("SnacksInputTitle",  { fg = c.primary, bg = "NONE" })
+
+      -- Statusline and tabline fill
+      hl("StatusLine",   { fg = c.on_surface_variant, bg = "NONE" })
+      hl("StatusLineNC", { fg = c.on_surface_variant, bg = "NONE" })
+      hl("TabLineFill",  { bg = "NONE" })
+    end
+  '';
 in
 {
   extraConfigVim = ''
@@ -53,6 +75,7 @@ in
     require("matugen").setup({
       load_theme = true,
       palette_path = "${config.xdg.configHome}/matugen/themes/nvim-colors.json",
+      custom_templates = "${matugen-overrides}",
     })
   '';
 
