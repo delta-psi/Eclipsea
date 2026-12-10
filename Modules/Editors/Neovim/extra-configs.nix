@@ -50,6 +50,8 @@ let
       hl("StatusLine",   { fg = c.on_surface_variant, bg = "NONE" })
       hl("StatusLineNC", { fg = c.on_surface_variant, bg = "NONE" })
       hl("TabLineFill",  { bg = "NONE" })
+      hl("TabLine",      { bg = "NONE" })
+      hl("TabLineSel",   { bg = "NONE" })
     end
   '';
 in

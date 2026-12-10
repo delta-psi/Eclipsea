@@ -73,8 +73,12 @@
             };
           } 
         ];
-        lualine_b = [];
-        lualine_c = [];
+        lualine_b = [
+          { __unkeyed-1 = "%="; color = { bg = "NONE"; }; }
+        ];
+        lualine_c = [
+          { __unkeyed-1 = "%="; color = { bg = "NONE"; }; }
+        ];
         lualine_x = [];
         lualine_y = [];
         lualine_z = [

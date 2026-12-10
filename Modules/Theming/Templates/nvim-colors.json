@@ -25,6 +25,7 @@
 
   "tertiary": "{{colors.tertiary.default.hex}}",
   "tertiary_container": "{{colors.tertiary_container.default.hex}}",
+  "on_tertiary_container": "{{colors.on_tertiary_container.default.hex}}",
   "tertiary_fixed_dim": "{{colors.tertiary_fixed_dim.default.hex}}",
 
   "error": "{{colors.error.default.hex}}",
