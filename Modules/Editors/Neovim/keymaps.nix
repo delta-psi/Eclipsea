@@ -132,6 +132,12 @@
 		 action = "<cmd>lua vim.diagnostic.open_float()<cr>";
 		 options.desc = "Show Diagnostic";
 		}
+    {
+      mode = "n";
+      key = "<leader>oh";
+      action = "<cmd>Himalaya<cr>";
+      options.desc = "Open Himalaya";
+    }
     # {
     #   mode = "n";
     #   key = "<leader>tr";

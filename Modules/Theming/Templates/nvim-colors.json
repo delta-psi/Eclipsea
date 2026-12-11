@@ -31,7 +31,7 @@
   "error": "{{colors.error.default.hex}}",
   "error_container": "{{colors.error_container.default.hex}}",
 
-  "selection_bg": "{{colors.primary.default.hex}}33",
+  "selection_bg": "{{colors.primary.dark.hex}}33",
   "word_highlight": "{{colors.tertiary.default.hex}}33",
   "word_highlight_strong": "{{colors.tertiary.default.hex}}33",
 

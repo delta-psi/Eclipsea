@@ -130,6 +130,54 @@ in
         };
       };
 
+      files = {
+        metadata = {
+          name = "files";
+          description = "A channel to select files and directories";
+          requirements = [ "fd" "bat" ];
+        };
+
+        source = {
+          command = [
+            {
+              name = "Default";
+              run = "fd -t f";
+            }
+            {
+              name = "Hidden";
+              run = "fd -t f -H";
+            }
+          ];
+        };
+
+        preview = {
+          command = "bat -n --color=always '{}'";
+        };
+
+        keybindings = {
+          shortcut = "ctrl-f";
+          ctrl-e = "actions:edit";
+          ctrl-up = "actions:goto_parent_dir";
+        };
+
+        preview.env = {
+          BAT_THEME = "ansi";
+        };
+
+        actions.edit = {
+          description = "Opens the selected entries with Neovim";
+          command = "nvim {}";
+          shell = "fish";
+          mode = "execute";
+        };
+
+        actions.goto_parent_dir = {
+          description = "Re-opens tv in the parent directory";
+          command = "tv files ..";
+          mode = "execute";
+        };
+      };
+
       recent-files = {
         metadata = {
           name = "recent-files";

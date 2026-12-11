@@ -28,7 +28,8 @@ let
       owner = "Senal-D-A-Gunaratna";
       repo = "matugen.nvim";
       rev = "8e42f63f9da5013f824a3bef106d4863b844377f";
-      hash = "sha256-GcxtY4IFgr5W1/ICquM6gnNQVB6yOQOmicsknwms3/c=";    };
+      hash = "sha256-GcxtY4IFgr5W1/ICquM6gnNQVB6yOQOmicsknwms3/c=";
+    };
   };
 
   matugen-overrides = pkgs.writeTextDir "transparent.lua" ''
@@ -54,6 +55,17 @@ let
       hl("TabLineSel",   { bg = "NONE" })
     end
   '';
+
+  himalaya-nvim = pkgs.vimUtils.buildVimPlugin {
+    pname = "himalaya.nvim";
+    version = "git";
+    src = pkgs.fetchFromGitHub {
+      owner = "knownasnaffy";
+      repo = "himalaya.nvim";
+      rev = "81a283beba8d628b9977d82270d0110bc743a6ca";
+      hash = "sha256-hMGa9iTEvODyOEj9gwa082oTTEPpuCps5OK7oNsy2sM=";
+    };
+  };
 in
 {
   extraConfigVim = ''
@@ -71,6 +83,7 @@ in
 
   extraPlugins = [
     matugen-nvim
+    himalaya-nvim
   ];
 
   extraConfigLuaPre = ''
@@ -88,6 +101,13 @@ in
     --     pattern = "SIGUSR1",
     --     command = "colorscheme matugen",
     -- })
+
+    require("himalaya").setup({
+      icons_enabled = true,
+      wrap_folder_navigation = true,
+      sidebar = { width = 30 },
+      split_ratio = 0.4,
+    })
     
     local typst_write_timer = nil
 
