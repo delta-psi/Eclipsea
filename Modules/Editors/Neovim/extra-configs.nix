@@ -62,9 +62,11 @@ let
     src = pkgs.fetchFromGitHub {
       owner = "knownasnaffy";
       repo = "himalaya.nvim";
-      rev = "81a283beba8d628b9977d82270d0110bc743a6ca";
+      # rev = "81a283beba8d628b9977d82270d0110bc743a6ca";
+      rev = "main";
       hash = "sha256-hMGa9iTEvODyOEj9gwa082oTTEPpuCps5OK7oNsy2sM=";
     };
+    dependencies = [ pkgs.vimPlugins.nui-nvim ];
   };
 in
 {
