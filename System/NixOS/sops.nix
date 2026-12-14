@@ -1,6 +1,15 @@
 
 { config, ... }:
 
+let
+  user = config.users.users.delta.name;
+  ph = config.sops.placeholder;
+  secret = { 
+    # sopsFile = ./secrets/email.yaml; 
+    owner = user; 
+    mode = "0400"; 
+  };
+in
 {
   sops = {
     defaultSopsFile = ../../secrets/secrets.yaml;
@@ -22,9 +31,36 @@
         path = "${config.users.users.delta.home}/.ssh/mu_key";
       };
       "duckdns_token" = { };
-      "email/gmail" = {
-        owner = "delta";
+      "gmail" = secret;
+      "name" = secret;
+      "email/gmailApp" = secret;
+      # "email/gmail" = {
+      #   owner = "delta";
+      #   mode = "0400";
+      # };
+    };
+
+    templates = {
+      "himalaya.toml" = {
+        owner = user;
         mode = "0400";
+        content = ''
+          display-name = "${ph."name"}"
+
+          [accounts.gmail]
+          default = true
+          email = "${ph."gmail"}"
+          imap.server = "imaps://imap.gmail.com:993"
+          imap.sasl.plain.username = "${ph."gmail"}"
+          imap.sasl.plain.password.command = ["cat", "${config.sops.secrets."email/gmailApp".path}"]
+          smtp.server = "smtps://smtp.gmail.com:465"
+          smtp.sasl.plain.username = "${ph."gmail"}"
+          smtp.sasl.plain.password.command = ["cat", "${config.sops.secrets."email/gmailApp".path}"]
+          mailbox.alias.sent = "[Gmail]/Sent Mail"
+          mailbox.alias.drafts = "[Gmail]/Drafts"
+          mailbox.alias.trash = "[Gmail]/Trash"
+          mailbox.alias.archive = "[Gmail]/All Mail"
+        '';
       };
     };
   };

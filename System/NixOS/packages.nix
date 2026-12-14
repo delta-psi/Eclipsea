@@ -61,6 +61,7 @@
       inputs.tuido.packages.${system}.default
       inputs.mandible.packages.${system}.default
 
+      nix-search-tv
       linecast 
       # myx
       # alsa-plugins
