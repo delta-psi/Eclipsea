@@ -18,6 +18,7 @@
     ./packages.nix
     ./fonts.nix
     ./users.nix
+    ./llama.nix
   ];
 }
 

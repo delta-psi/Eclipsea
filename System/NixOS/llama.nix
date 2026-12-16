@@ -7,7 +7,7 @@
     nodejs_22
   ];
 
-  system.llama-cpp = {
+  services.llama-cpp = {
     enable = true;
     package = pkgs.llama-cpp;
     settings = {
@@ -29,7 +29,7 @@
       wantedBy = lib.mkForce [ ];
     };
     tmpfiles.rules = [
-      "d /var/lib/llama-models 0755 llama-cpp llama-cpp -"
+      "d /var/lib/llama-models 0755 root root -"
     ];
   };
 }

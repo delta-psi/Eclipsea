@@ -13,6 +13,7 @@
     ../Modules/Communication
     ../Modules/Gaming
     ../Modules/Utilities
+    ../Modules/Agents
   ];
 
   home = {

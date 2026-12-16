@@ -134,6 +134,9 @@
     #   # inputs.nixpkgs.follows = "nixpkgs";
     # };
 
+    # Pi Agent 
+    pi.url = "github:earendil-works/pi/stable";
+
   };
 
   outputs = 
@@ -157,6 +160,7 @@
       bookokrat,
       loaf, 
       mandible,
+      pi, 
 			... 
     }: 
     let 
