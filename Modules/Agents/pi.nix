@@ -11,16 +11,25 @@
           apiKey = "local";
           models = [
             {
-              id = "qwen3.5-4b.gguf";
-              name = "Qwen 3.5 4B (Local Main)";
-              contextWindow = 16384;
+              id = "qwen3.5-2b";
+              name = "Qwen 3.5 2B (Light)";
+              reasoning = false;
+              contextWindow = 8192;
+              maxTokens = 2048;
+            }
+            {
+              id = "qwen3.5-4b";
+              name = "Qwen 3.5 4B (Heavy)";
+              reasoning = true;
+              contextWindow = 8192;
               maxTokens = 4096;
             }
             {
-              id = "qwen2.5-coder-3b.gguf";
-              name = "Qwen 2.5 Coder 3B (Local Code)";
-              contextWindow = 16384;
-              maxTokens = 4096;
+              id = "qwen2.5-coder-3b";
+              name = "Qwen 2.5 Coder 3B (Code)";
+              reasoning = false;
+              contextWindow = 8192;
+              maxTokens = 2048;
             }
           ];
         };
@@ -29,9 +38,10 @@
 
     ".pi/agent/settings.json".text = builtins.toJSON {
       defaultProvider = "llama-cpp";
-      defaultModel = "qwen3.5-4b.gguf";
+      defaultModel = "qwen3.5-2b";
+      defaultThinkingLevel = "off";
       compaction = {
-        reserveTokens = 4096;
+        reserveTokens = 2048;
       };
     };
   };

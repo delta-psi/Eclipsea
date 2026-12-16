@@ -63,6 +63,9 @@
       wifi = "wifitui --theme=${config.xdg.configHome}/wifitui/matugen.toml";
       ww = "z Wallpapers && y";
       md = "music_download";
+      chat = "sudo systemctl start llama-cpp";
+      endchat = "sudo systemctl stop llama-cpp";
+      aistatus = "systemctl status llama-cpp --no-pager";
 
       # Git
       gf = "git fetch";

@@ -138,6 +138,25 @@
       action = "<cmd>Himalaya<cr>";
       options.desc = "Open Himalaya";
     }
+    {
+      mode = [ "n" "v" ];
+      key = "<leader>cc";
+      action = "<cmd>CodeCompanionChat Toggle<cr>";
+      options.desc = "CodeCompanion: Toggle Chat";
+    }
+    {
+      mode = [ "n" "v" ];
+      key = "<leader>ci";
+      action = "<cmd>CodeCompanion<cr>";
+      options.desc = "CodeCompanion: Inline Assistant";
+    }
+    {
+      mode = [ "n" "v" ];
+      key = "<leader>ca";
+      action = "<cmd>CodeCompanionActions<cr>";
+      optionsdesc = "CodeCompanion: Actions";
+    }
+
     # {
     #   mode = "n";
     #   key = "<leader>tr";

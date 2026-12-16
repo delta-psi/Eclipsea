@@ -15,11 +15,12 @@
       port = 8080;
       models-dir = "/var/lib/llama-models";
       models-max = 1;
-      ctx-size = 16384;
+      ctx-size = 8192;
       flash-attn = "on";
       cache-type-k = "q8_0";
       cache-type-v = "q8_0";
-      threads = 6;
+      threads = 4;
+      threads-batch = 8;
       mlock = false;
     };
   };
@@ -27,6 +28,14 @@
   systemd = {
     services.llama-cpp = {
       wantedBy = lib.mkForce [ ];
+      serviceConfig = {
+        DynamicUser = true;
+        NoNewPrivileges = true;
+        ProtectSystem = "strict";
+        ProtectHome = true;
+        PrivateTmp = true;
+        ReadOnlyPaths = [ "/var/lib/llama-models" ];
+      };
     };
     tmpfiles.rules = [
       "d /var/lib/llama-models 0755 root root -"

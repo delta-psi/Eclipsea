@@ -58,8 +58,9 @@
       (pkgs.prismlauncher.override {
         jdks = [ pkgs.jdk25 pkgs.jdk21 pkgs.jdk17 pkgs.jdk8 ];
       })
-      inputs.tuido.packages.${system}.default
-      inputs.mandible.packages.${system}.default
+      inputs.tuido.packages.${pkgs.stdenv.hostPlatform.system}.default
+      inputs.mandible.packages.${pkgs.stdenv.hostPlatform.system}.default
+      inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.default
 
       nix-search-tv
       linecast 
