@@ -74,6 +74,8 @@
       mpv
       # intel-media-driver
       sqlite
+      kittysay
+      chroncal
 
       sweet-nova
       # sweet # Deprecated because of a dead dependency
