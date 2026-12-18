@@ -5,7 +5,7 @@
   plugins = lib.mkMerge [
     (import ./auto-sessions.nix)
     (import ./blink-cmp.nix)
-    (import ./codecompanion.nix { inherit lib; })
+    (import ./codecompanion.nix)
     (import ./colorizer.nix)
     (import ./conform-nvim.nix)
     (import ./cord.nix)

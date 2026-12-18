@@ -64,7 +64,7 @@
 
     # Splits and sign column
     "VertSplit"                 = { bg = "NONE"; };
-    "WinSeparator"              = { bg = "NONE"; };
+    "WinSeparator"              = { fg = "NONE"; bg = "NONE"; };
     "SignColumn"                = { bg = "NONE"; };
     "FoldColumn"                = { bg = "NONE"; };
 

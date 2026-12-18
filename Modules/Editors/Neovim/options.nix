@@ -23,6 +23,14 @@
     completeopt = [ "menu" "menuone" "noselect" "noinsert" ];
     fillchars = {
       eob = " ";
+      horiz = " ";
+      horizup = " ";
+      horizdown = " ";
     };
+    laststatus = 3;
+    confirm = true;
+    signcolumn = "yes";
+    ignorecase = true;
+    scrolloff = 8; 
   };
 }

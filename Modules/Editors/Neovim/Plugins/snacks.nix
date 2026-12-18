@@ -38,6 +38,10 @@
       };
       terminal = {
         enabled = true;
+        win = {
+          title = "";
+          wo.winbar = "";
+        };
       };
       lazygit = {
         enabled = true;
@@ -46,12 +50,18 @@
       git.enabled = true;
       picker = {
         enabled = true;
+        hidden = true;
+        ignored = false;
       };
       notifier = {
         enabled = true;
         style = "fancy";
       };
-      scroll.enabled = false;
+      scroll.enabled = true; #false
+      scope.enabled = true;
+      quickfile.enabled = true;
+      statuscolumn.enabled = true;
+
       bufdelete = {
         enabled = true;
       };

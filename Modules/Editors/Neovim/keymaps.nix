@@ -154,7 +154,7 @@
       mode = [ "n" "v" ];
       key = "<leader>ca";
       action = "<cmd>CodeCompanionActions<cr>";
-      optionsdesc = "CodeCompanion: Actions";
+      options.desc = "CodeCompanion: Actions";
     }
 
     # {
