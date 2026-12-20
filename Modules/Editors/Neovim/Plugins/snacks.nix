@@ -16,6 +16,14 @@
           underline = false;
           char = "┃";
         };
+        filter.__raw = ''
+          function(buf)
+            return vim.g.snacks_indent ~= false
+              and vim.b[buf].snacks_indent ~= false
+              and vim.bo[buf].buftype == ""
+              and vim.bo[buf].filetype ~= "markdown"
+          end
+        '';
         animate = {
           enabled = true;
           style = "out";
@@ -57,7 +65,7 @@
         enabled = true;
         style = "fancy";
       };
-      scroll.enabled = true; #false
+      scroll.enabled = false; #false
       scope.enabled = true;
       quickfile.enabled = true;
       statuscolumn.enabled = true;

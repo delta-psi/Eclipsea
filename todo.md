@@ -1,5 +1,18 @@
 
-# To Do:
+>[!TODO]
+- [ ] Switch to Nushell 
+    - [ ] fish.nix -> nu.nix 
+    - [ ] Fix all modules that reference fish 
+        - [ ] users.nix 
+        - [ ] Terminal/default.nix 
+        - [ ] television.nix 
+        - [ ] yazi.nix 
+        - [ ] kitty.nix 
+        - [ ] fastfetch.nix 
+        - [ ] navi.nix 
+        - [ ] starship.nix 
+        - [ ] NixOS/programs.nix
+        - [ ] Utilities/direnv.nix
 - [ ] Hyprland
     - [ ] Fix Hyprland keybinds 
         - [ ] Submaps for related binds 
@@ -52,7 +65,7 @@
     - [x] Quickshell 
     - [x] Zen Browser 
     - [x] Vesktop 
-    - [ ] Spicetify 
+    - [~] Spicetify 
     - [x] All the TUIs 
         - yazi, rmpc, television/fzf, bat, tealdeer/tldr, bottom/btop, etc. 
 

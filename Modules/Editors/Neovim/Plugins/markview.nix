@@ -1,4 +1,6 @@
 
+{ lib, ... }:
+
 {
   markview = {
     enable = true;
@@ -51,7 +53,16 @@
         };
       };
       markdown = {
-        headings.enable = true;
+        headings = {
+          enable = true;
+          org_indent_wrap = false;
+        }// lib.genAttrs [ "heading_1" "heading_2" "heading_3" "heading_4" "heading_5" "heading_6" ] (_: {
+          style = "label";
+          padding_left = " ";
+          padding_right = " ";
+          # corner_left = "";
+          # corner_right = "";
+        });
         tables.enable = true;
         code_blocks = {
           enable = true;
@@ -60,8 +71,15 @@
         list_items.enable = true;
         checkboxes.enable = true;
         block_quotes.wrap = false;
-        headings.org_indent_wrap = false;
         list_items.wrap = false;
+      };
+      markdown_inline.checkboxes = {
+        checked   = { text = "󰗠"; hl = "MarkviewCheckboxChecked"; };
+        unchecked = { text = "󰄱"; hl = "MarkviewCheckboxUnchecked"; };
+        custom = [
+          { match_string = "-"; text = "󰥔"; hl = "MarkviewCheckboxPending"; }
+          { match_string = "~"; text = "󰰱"; hl = "MarkviewCheckboxCancelled"; }
+        ];
       };
       latex = {
         enable = false;

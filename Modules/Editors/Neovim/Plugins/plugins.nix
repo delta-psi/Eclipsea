@@ -19,7 +19,7 @@
     (import ./lint.nix)
     (import ./lsp.nix { inherit pkgs; })
     (import ./lualine.nix)
-    (import ./markview.nix)
+    (import ./markview.nix { inherit lib; })
     (import ./molten.nix)
     (import ./nerdy.nix)
     (import ./noice.nix)
