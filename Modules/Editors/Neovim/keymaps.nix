@@ -79,11 +79,18 @@
       action = "<cmd>lua Snacks.bufdelete.other()<cr>"; 
       options.desc = "Delete all except the current buffer"; 
     }
+    {
+      mode = "n";
+      key = "<leader>lg";
+      action = "<cmd>lua Snacks.lazygit.open()<cr>";
+      options.desc = "Open Lazygit in floating window";
+    }
 
     {
-		 mode = "n";
-		 key = "<leader>lr";
-		 action.__raw = ''function() require("markdown-latex-render.render").rerender_buf() end'';
+		  mode = "n";
+      key = "<leader>lr";
+      action.__raw = ''function() require("markdown-latex-render.render").rerender_buf() end'';
+      options.desc = "Render LaTeX in Markdown";
 		}
     { 
       mode = "n"; 

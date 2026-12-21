@@ -67,6 +67,7 @@
       # myx
       # alsa-plugins
       lazyrsync
+      serie
       # matcha 
       dooit # meh
       dooit-extras

@@ -19,6 +19,10 @@
         - [ ] Add description for each 
         - [ ] Add touchpad/touchscreen gestures 
     - [ ] Pick between "drift" and "candy" vibes
+- [ ] Kitty workspaces 
+    - [ ] Fix music one (remove Cava pane, narrow empty pane)
+    - [ ] Git - narrow left side with git graph, right side with lazy git (in current directory)
+        - [?] Make this terminal workspace, or in neovim instead?
 - [ ] Music
     - [ ] Download music library
     - [ ] Remove spotify

@@ -1,5 +1,5 @@
 
-{ lib, ... }:
+{ lib, config, ... }:
 
 # let 
 #   bellSound = "${pkgs.sound-theme-freedesktop}/share/sounds/freedesktop/stereo/bell.oga";
@@ -13,40 +13,43 @@ let
 
   workspaces = {
     music = {
-      key = "ctrl+shift+m";
+      key = "ctrl+alt+m";
       actions = [
-        # New tab; its first window is the left pane running rmpc
         "launch --type=tab --tab-title=Music rmpc"
-        # Split to the right: plain shell (will become top-right)
-        "launch --location=vsplit"
-        # Split that shell pane horizontally: cava goes on the bottom
-        "launch --location=hsplit cava"
-        # Put focus back on the free shell at the top right
-        # "neighboring_window up"
+        "launch --location=vsplit --bias=25 --cwd=${config.home.homeDirectory}/Music"
         "nth_window 0"
       ];
     };
     study = {
-      key = "ctrl+shift+s";
+      key = "ctrl+alt+s";
       actions = [
         "launch --type=tab --tab-title=Study fish -C 'z Books && bookokrat'"
         "launch --location=vsplit fish -C 'z Logic && nvim Notes'"
       ];
     };
     dashboard = {
-      key = "ctrl+shift+d";
+      key = "ctrl+alt+d";
       actions = [
-        "launch --type=tab --tab-title=Dashboard tuido"
-        "launch --location=vsplit calcure"
+        "launch --type=tab --tab-title=Dashboard chroncal" # calcure
+        "launch --location=vsplit --bias=30 nvim todo.md" # Add neovim in TODO repo (have TODO be AI managed)
       ];
     };
     # Find new keybind for this
     config = {
-      key = "ctrl+shift+space";
+      key = "ctrl+alt+space";
       actions = [
         "launch --type=tab --tab-title=Config fish -C 'z Eclipsea && nvim'"
       ];
     };
+    git = {
+      key = "ctrl+alt+l";
+      actions = [
+        "launch --type=tab --tab-title=Git --cwd=current lazygit"
+        "launch --location=vsplit --cwd=current serie"
+        "nth_window 0"
+      ];
+    };
+
   };
   workspaceBindings = lib.mapAttrs'
     (_: ws: lib.nameValuePair ws.key (combine ws.actions))
