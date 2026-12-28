@@ -1,5 +1,5 @@
 
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   environment = {
@@ -20,6 +20,8 @@
         # "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}:$XDG_DATA_DIRS"
       # ];
     };
+
+    etc."resolv.conf".enable = lib.mkForce false;
 
     # pathsToLink = [
       # "/share/glib-2.0/schemas"

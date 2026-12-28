@@ -48,9 +48,13 @@ in
         chmod 600 $HOME/.config/gh/hosts.yml
       '';
       vortixProfiles = config.lib.dag.entryAfter [ "writeBoundary" ] ''
-        for f in /run/secrets/proton-*.conf; do
-          [ -r "$f" ] || continue
-          [ -e "$HOME/.config/vortix/profiles/$(basename "$f")" ] || run ${vortix}/bin/vortix import "$f"
+        for name in proton-us; do
+          f="/run/secrets/$name.conf"
+          if [ ! -r "$f" ]; then
+            echo "vortix: cannot read $f" >&2
+          elif [ ! -e "$HOME/.config/vortix/profiles/$name.conf" ]; then
+            run ${vortix}/bin/vortix import "$f"
+          fi
         done
       '';
     };
