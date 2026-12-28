@@ -40,7 +40,7 @@ in
       # };
       "proton-us.conf" = {
         format = "binary";
-        sopsFile = ./secrets/proton-us.conf;
+        sopsFile = ../../secrets/proton-us.conf;
         owner = "delta";
       };
     };
