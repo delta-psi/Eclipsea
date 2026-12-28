@@ -29,7 +29,9 @@
 - [ ] Neovim 
     - [ ] Trim some plugins 
 - [ ] Add/build a keybind cheatsheet TUI
+    - Check out https://github.com/harbefas/keybinds-tui and https://github.com/Achno/gocheat
 
+# More TUIs & Such:
 
 # TUIs not in nixpkgs - add to nixpkgs myself?
 - tennis: tabular data 

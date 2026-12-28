@@ -137,6 +137,9 @@
     # Pi Agent 
     pi.url = "github:earendil-works/pi/stable";
 
+    # Vortix 
+    vortix.url = "github:Harry-kp/vortix";
+
   };
 
   outputs = 
@@ -161,6 +164,7 @@
       loaf, 
       mandible,
       pi, 
+      vortix,
 			... 
     }: 
     let 

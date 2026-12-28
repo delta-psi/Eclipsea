@@ -66,6 +66,7 @@
       chat = "sudo systemctl start llama-cpp";
       endchat = "sudo systemctl stop llama-cpp";
       aistatus = "systemctl status llama-cpp --no-pager";
+      vpn = "sudo vortix";
 
       # Git
       gf = "git fetch";

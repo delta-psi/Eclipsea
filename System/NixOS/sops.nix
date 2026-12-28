@@ -38,6 +38,11 @@ in
       #   owner = "delta";
       #   mode = "0400";
       # };
+      "proton-us.conf" = {
+        format = "binary";
+        sopsFile = ./secrets/proton-us.conf;
+        owner = "delta";
+      };
     };
 
     templates = {

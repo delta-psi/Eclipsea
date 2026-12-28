@@ -45,8 +45,12 @@
         ];
         lualine_b = [ "filename" "branch" ];
         lualine_c = [ "fileformat" ];
-        lualine_x = [ "diff" ];
-        lualine_y = [ "filetype" "encoding" ];
+        lualine_x = [ 
+          { 
+            __raw = "require('codecompanion._extensions.spinner.styles.lualine').get_lualine_component()"; 
+          } 
+        ];
+        lualine_y = [ "diff" "filetype" "encoding" ];
         lualine_z = [
           { __unkeyed-1 = "location"; separator = { right = ""; }; left_padding = 2; }
         ];

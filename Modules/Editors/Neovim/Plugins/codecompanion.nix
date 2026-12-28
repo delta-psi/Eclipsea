@@ -4,6 +4,13 @@
     enable = true;
 
     settings = {
+      extensions = {
+        spinner = {
+          opts = {
+            style = "lualine";
+          };
+        };
+      };
       adapters = {
         http = {
           llama_cpp = {
@@ -75,9 +82,35 @@
               breakindent = true;
             };
           };
+          title.position = "winbar";
+          show_header_separator = false;
+          fold_context = true;
+          intro_message = "Ask away. Press ? for keymaps";
         };
       };
 
+    };
+  };
+
+  codecompanion-history = {
+    enable = true;
+    settings = {
+      auto_save = false;
+      continue_last_chat = true;
+      memory = {
+        index_on_startup = true;
+        notify = false;
+      };
+      picker = "snacks";
+      summary = {
+        generation_opts = {
+          model = "qwen2.5-coder-3b";
+        };
+      };
+      # title_generation_opts = {
+      #   model = "gpt-4o-mini";
+      #   refresh_every_n_prompts = 3;
+      # };
     };
   };
 }

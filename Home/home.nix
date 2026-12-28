@@ -1,7 +1,10 @@
 # Home Manager Configuration
 
-{ config, pkgs, githubTokenPath, ... }:
+{ inputs, lib, config, pkgs, githubTokenPath, ... }:
 
+let 
+  vortix = inputs.vortix.packages.${pkgs.stdenv.hostPlatform.system}.default;
+in
 {
   imports = [
     ../Modules/HyprLua
@@ -38,12 +41,24 @@
       candy-icons
     ];
 
-    activation.setupGhAuth = config.lib.dag.entryAfter [ "writeBoundary" ] ''
-      mkdir -p $HOME/.config/gh
-      printf 'github.com:\n    user: delta-psi\n    oauth_token: %s\n    git_protocol: ssh\n' "$(cat ${githubTokenPath})" > $HOME/.config/gh/hosts.yml
-      chmod 600 $HOME/.config/gh/hosts.yml
-    '';
+    activation = {
+      setupGhAuth = config.lib.dag.entryAfter [ "writeBoundary" ] ''
+        mkdir -p $HOME/.config/gh
+        printf 'github.com:\n    user: delta-psi\n    oauth_token: %s\n    git_protocol: ssh\n' "$(cat ${githubTokenPath})" > $HOME/.config/gh/hosts.yml
+        chmod 600 $HOME/.config/gh/hosts.yml
+      '';
+      vortixProfiles = config.lib.dag.entryAfter [ "writeBoundary" ] ''
+        for f in /run/secrets/proton-*.conf; do
+          [ -r "$f" ] || continue
+          [ -e "$HOME/.config/vortix/profiles/$(basename "$f")" ] || run ${vortix}/bin/vortix import "$f"
+        done
+      '';
+    };
   };
+  
+  xdg.configFile."vortix/config.toml".text = ''
+    theme = "terminal"
+  '';
 
   services = {
     udiskie = {

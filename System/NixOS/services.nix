@@ -26,6 +26,9 @@
     tailscale = {
       enable = true;
     };
+    resolved = {
+      enable = true;
+    };
 
     # Mounting & External Drives
     gvfs = {
@@ -64,7 +67,34 @@
       ];
     };
 
-    pipewire.alsa.enable = true;
+    pipewire = {
+      alsa.enable = true;
+      extraConfig.pipewire."50-bt-share" = {
+        "context.modules" = [
+          {
+            name = "libpipewire-module-combine-stream";
+            args = {
+              "combine.mode" = "sink";
+              "node.name" = "bt_share";
+              "node.description" = "Shared Bluetooth Headphones";
+              "combine.latency-compensate" = true;
+              "combine.props"."audio.position" = [ "FL" "FR" ];
+              "stream.rules" = [
+                {
+                  matches = [
+                    {
+                      "media.class" = "Audio/Sink";
+                      "node.name" = "~bluez_output.*";
+                    }
+                  ];
+                  actions.create-stream = { };
+                }
+              ];
+            };
+          }
+        ];
+      };
+    };
 
     # Enable SDDM login
     displayManager = {

@@ -190,7 +190,7 @@
             height = 5;
             padding = 1;
             indent = 2;
-            interactive = false;
+            # interactive = false;
           }
           # Right Pane - Random Pokemon sprite 
           {
@@ -203,10 +203,10 @@
             # cmd = "tmatrix --background=default -C magenta; sleep .1";
             random = 10;
             pane = 2;
-            indent = 8;
+            indent = 4;
             height = 30;
             padding = 4;
-            interactive = false;
+            # interactive = false;
           }
         ];
       };

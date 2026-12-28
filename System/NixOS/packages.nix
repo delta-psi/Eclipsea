@@ -33,6 +33,8 @@
       spotdl
       python313Packages.spotipyfree
       yt-dlp
+      # mov-cli
+      qbittorrent
       # beets
       # rmpc
       inputs.rmpc.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -61,6 +63,10 @@
       inputs.tuido.packages.${pkgs.stdenv.hostPlatform.system}.default
       inputs.mandible.packages.${pkgs.stdenv.hostPlatform.system}.default
       inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.default
+      inputs.vortix.packages.${pkgs.stdenv.hostPlatform.system}.default
+      wireguard-tools
+      openvpn
+      nftables
 
       nix-search-tv
       linecast 

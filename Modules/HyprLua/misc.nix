@@ -11,7 +11,7 @@
     disable_splash_rendering = true;
     disable_scale_notification = false;
     force_default_wallpaper = 0;
-    vrr = 1;
+    vrr = 0;
     animate_manual_resizes = true;
     animate_mouse_windowdragging = true;
     disable_autoreload = false;

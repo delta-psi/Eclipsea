@@ -11,7 +11,10 @@
           "markdown_inline"
           "quarto"
           "rmd"
+          "codecompanion"
+          "codecompanion_chat_input"
         ];
+        ignore_buftypes.__empty = null;
         conceallevel = 2;
         icon_provider = "devicons";
         hybrid_mode = {
@@ -66,7 +69,8 @@
         tables.enable = true;
         code_blocks = {
           enable = true;
-          style = "block";
+          # style = "block";
+          sty = "simple";
         };
         list_items.enable = true;
         checkboxes.enable = true;

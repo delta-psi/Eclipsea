@@ -68,6 +68,17 @@ let
     };
     dependencies = [ pkgs.vimPlugins.nui-nvim ];
   };
+  codecompanion-spinners = pkgs.vimUtils.buildVimPlugin {
+    pname = "codecompanion-spinners.nvim";
+    version = "unstable";
+    src = pkgs.fetchFromGitHub {
+      owner = "lalitmee";
+      repo = "codecompanion-spinners.nvim";
+      rev = "main"; # replace with a commit SHA
+      hash = "sha256-SOjECXjHu+JjGIAFDFroOyHsBqYGK3+xZ8f7w7yjFvQ=";
+    };
+    doCheck = false; # optional spinner backends can fail the require check
+  };
 in
 {
   extraConfigVim = ''
@@ -86,6 +97,7 @@ in
   extraPlugins = [
     matugen-nvim
     himalaya-nvim
+    codecompanion-spinners
   ];
 
   extraConfigLuaPre = ''

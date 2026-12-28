@@ -49,6 +49,12 @@ let
         "nth_window 0"
       ];
     };
+    practice = {
+      key = "ctrl+alt+p";
+      actions = [
+        "launch --type=tab --tab-title=LeetCode nvim leetcode.nvim"
+      ];
+    };
 
   };
   workspaceBindings = lib.mapAttrs'
