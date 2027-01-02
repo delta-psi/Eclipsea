@@ -48,7 +48,7 @@ in
         chmod 600 $HOME/.config/gh/hosts.yml
       '';
       vortixProfiles = config.lib.dag.entryAfter [ "writeBoundary" ] ''
-        for name in proton-us; do
+        for name in proton-us proton-ca proton-jp proton-nl proton-no proton-pl; do
           f="/run/secrets/$name.conf"
           if [ ! -r "$f" ]; then
             echo "vortix: cannot read $f" >&2

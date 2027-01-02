@@ -1,5 +1,5 @@
 
-{ lib, machine, isDarwin, config, ... }:
+{ lib, pkgs, machine, darwin, config, ... }:
 
 {
 
@@ -57,7 +57,7 @@
       hr = "hyprctl reload";
       qr = "qs -c Eclipsea-Shell kill && qs -d -c Eclipsea-Shell";
       ec = "cd ~/Configs/Eclipsea && tree -d";
-      rebuild = (if isDarwin then "nh darwin switch . -H ${machine}" else "nh os switch . -H ${machine}");
+      rebuild = (if darwin then "nh darwin switch . -H ${machine}" else "nh os switch . -H ${machine}");
       build = "nh os boot . -H ${machine}";
       clean = "nh clean all --keep 5 --keep-since 7d --optimise";
       wifi = "wifitui --theme=${config.xdg.configHome}/wifitui/matugen.toml";
@@ -67,6 +67,15 @@
       endchat = "sudo systemctl stop llama-cpp";
       aistatus = "systemctl status llama-cpp --no-pager";
       vpn = "sudo vortix";
+      pm-performance = "powerprofilesctl set performance";
+      pm-balance = "powerprofilesctl set balanced";
+      pm-eco = "powerprofilesctl set power-saver";
+
+      # bellSound = "${pkgs.sound-theme-freedesktop}/share/sounds/freedesktop/stereo/bell.oga";
+      # bellScript = pkgs.writeShellScript "kitty-bell" ''
+      #   ${pkgs.pipewire}/bin/pw-play "${bellSound}" &>/dev/null &
+      # '';
+
 
       # Git
       gf = "git fetch";
@@ -81,7 +90,7 @@
       # Projects & misc
       magpy = "cd ~/Projects/Magpy";
 
-    # } // lib.optionalAttrs isDarwin {
+    # } // lib.optionalAttrs darwin {
       # MARI Server
       # restart-chat = "sudo launchctl unload /Library/LaunchDaemons/org.nixos.devzat.plist && sudo launchctl load /Library/LaunchDaemons/org.nixos.devzat.plist";
     };

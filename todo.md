@@ -19,31 +19,51 @@
         - [ ] Add description for each 
         - [ ] Add touchpad/touchscreen gestures 
     - [ ] Pick between "drift" and "candy" vibes
-- [ ] Kitty workspaces 
-    - [ ] Fix music one (remove Cava pane, narrow empty pane)
-    - [ ] Git - narrow left side with git graph, right side with lazy git (in current directory)
-        - [?] Make this terminal workspace, or in neovim instead?
+- [ ] Kitty 
+    - [ ] Plugins 
+        - [ ] Kitty-scrollback.nvim: https://github.com/mikesmithgh/kitty-scrollback.nvim
+    - [ ] Workspaces 
+        - [ ] Change keybind for pi agent chat workspace
+        - [x] Fix music one (remove Cava pane, narrow empty pane)
+        - [x] Git - narrow left side with git graph, right side with lazy git (in current directory)
 - [ ] Music
     - [ ] Download music library
     - [ ] Remove spotify
 - [ ] Neovim 
+    - [x] Fix random `h` in Snacks explorers (it was because hidden files were visible)
     - [ ] Trim some plugins 
 - [ ] Add/build a keybind cheatsheet TUI
     - Check out https://github.com/harbefas/keybinds-tui and https://github.com/Achno/gocheat
 
 # More TUIs & Such:
+- [x] Terminal-browser: https://github.com/zenbu-labs/terminal-browser
+- Vortix // justray (VPN)
+- atuin
+- distrobox 
+- dust 
+- axel 
+- hyperfine
+- ttl 
+- whosthere
+- ec (easy-conflict)
+- keifu (trasta298)
+- fabric (AI thing)
+- bottom (?)
+- Nullclaw 
+- cognee 
+- sesh 
+- gitlogue 
+- fsel / tui-picker - tuistore 
+- lean-tui (tui for Lean)
+- jotter: Jupyter Notebooks
+- tincan: P2P voice and text chat 
 
 # TUIs not in nixpkgs - add to nixpkgs myself?
 - tennis: tabular data 
-- jotter: Jupyter Notebooks
-- clavirio: touch typing tutor 
 - rulc: graphing calculator 
-- tincan: P2P voice and text chat 
+- clavirio: touch typing tutor 
 - sauva: unicode previewer
-- chroncal: calendar
 - rwx: file permissions 
-- justray: vpn 
-- mandible: all the clis 
 - papr: tui version of zoterro 
 - panix: nix deployment tool 
 - late.sh: dev clubhouse

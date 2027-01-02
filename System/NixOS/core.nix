@@ -1,5 +1,5 @@
 
-# { config, ... }:
+# { pkgs, ... }:
 
 {
   imports = [
@@ -8,7 +8,7 @@
     ./networking.nix
     ./time.nix
     ./services.nix
-    ./systemd.nix
+    ./systemd.nix 
     ./users.nix
     ./nix.nix
     ./environment.nix

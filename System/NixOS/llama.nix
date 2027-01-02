@@ -15,7 +15,7 @@
       port = 8080;
       models-dir = "/var/lib/llama-models";
       models-max = 1;
-      ctx-size = 8192;
+      ctx-size = 16384; # 8192;
       flash-attn = "on";
       cache-type-k = "q8_0";
       cache-type-v = "q8_0";

@@ -53,7 +53,7 @@ in
       xwayland.enable = true;
 
       # plugins = [
-      #   inputs.hyprgrass.packages.${pkgs.system}.default
+      #   inputs.hyprgrass.packages.${pkgs.stdenv.hostPlatform.system}.default
       # ];
 
       # extraLuaFiles."borderVars" = {

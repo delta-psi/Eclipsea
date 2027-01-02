@@ -9,7 +9,7 @@
       Wants = [ "mpd.service" ];
     };
     Service = {
-      ExecStart = "${inputs.rmpc.packages.${pkgs.stdenv.hostPlatform.system}.rmpcd}/bin/rmpcd"; # or inputs.rmpc.packages.${pkgs.system}.rmpcd
+      ExecStart = "${inputs.rmpc.packages.${pkgs.stdenv.hostPlatform.system}.rmpcd}/bin/rmpcd";
       Environment = [
         "PATH=${lib.makeBinPath [ pkgs.git pkgs.curl pkgs.coreutils ]}"
         "SSL_CERT_FILE=${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt"

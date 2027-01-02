@@ -14,8 +14,8 @@
               id = "qwen3.5-2b";
               name = "Qwen 3.5 2B (Light)";
               reasoning = false;
-              contextWindow = 8192;
-              maxTokens = 2048;
+              contextWindow = 16384; # 8192;
+              maxTokens = 8192; # 2048;
             }
             {
               id = "qwen3.5-4b";

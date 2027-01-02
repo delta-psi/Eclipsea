@@ -15,7 +15,7 @@ let
     music = {
       key = "ctrl+alt+m";
       actions = [
-        "launch --type=tab --tab-title=Music rmpc"
+        "launch --type=tab --tab-title=μ rmpc"
         "launch --location=vsplit --bias=25 --cwd=${config.home.homeDirectory}/Music"
         "nth_window 0"
       ];
@@ -23,7 +23,7 @@ let
     study = {
       key = "ctrl+alt+s";
       actions = [
-        "launch --type=tab --tab-title=Study fish -C 'z Books && bookokrat'"
+        "launch --type=tab --tab-title=Σ fish -C 'z Books && bookokrat'"
         "launch --location=vsplit fish -C 'z Logic && nvim Notes'"
       ];
     };
@@ -53,6 +53,18 @@ let
       key = "ctrl+alt+p";
       actions = [
         "launch --type=tab --tab-title=LeetCode nvim leetcode.nvim"
+      ];
+    };
+    chat = {
+      key = "ctrl+alt+c";
+      actions = [
+        "launch --type=tab --tab-title=π pi"
+      ];
+    };
+    browser = {
+      key = "ctrl+alt+b";
+      actions = [
+        "launch --type=tab --tab-title=β terminal-browser"
       ];
     };
 

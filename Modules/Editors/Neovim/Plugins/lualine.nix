@@ -3,6 +3,7 @@
     enable = true;
     settings = {
       options = {
+        always_show_tabline = true;
         theme = "matugen-lualine";
           # __raw = ''
           #   (function()
@@ -41,18 +42,44 @@
       };
       sections = {
         lualine_a = [
-          { __unkeyed-1 = "mode"; separator = { left = ""; }; right_padding = 2; }
+          { 
+            __unkeyed-1 = "mode"; 
+            separator = { 
+              left = ""; 
+            }; 
+            right_padding = 2; 
+          }
         ];
-        lualine_b = [ "filename" "branch" ];
-        lualine_c = [ "fileformat" ];
+        lualine_b = [ 
+          # "filename" 
+          "filetype"
+          # "encoding"
+          "branch" 
+          "diff"
+        ];
+        lualine_c = [ 
+          "fileformat" 
+        ];
         lualine_x = [ 
           { 
             __raw = "require('codecompanion._extensions.spinner.styles.lualine').get_lualine_component()"; 
           } 
         ];
-        lualine_y = [ "diff" "filetype" "encoding" ];
+        lualine_y = [ 
+          "lsp_status"
+          "progress"
+          # "diff" 
+          # "filetype" 
+          # "encoding" 
+        ];
         lualine_z = [
-          { __unkeyed-1 = "location"; separator = { right = ""; }; left_padding = 2; }
+          { 
+            __unkeyed-1 = "location"; 
+            separator = { 
+              right = ""; 
+            }; 
+            left_padding = 2; 
+          }
         ];
       };
       inactive_sections = {
@@ -63,6 +90,7 @@
         lualine_y = [];
         lualine_z = [ "location" ];
       };
+
       tabline = {
         lualine_a = [
           { 
@@ -85,8 +113,7 @@
         ];
         lualine_x = [];
         lualine_y = [];
-        lualine_z = [
-        ];
+        lualine_z = [];
       };
     };
   };

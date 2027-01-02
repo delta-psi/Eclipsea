@@ -43,6 +43,31 @@ in
         sopsFile = ../../secrets/proton-us.conf;
         owner = "delta";
       };
+      "proton-ca.conf" = {
+        format = "binary";
+        sopsFile = ../../secrets/proton-ca.conf;
+        owner = "delta";
+      };
+      "proton-jp.conf" = {
+        format = "binary";
+        sopsFile = ../../secrets/proton-jp.conf;
+        owner = "delta";
+      };
+      "proton-nl.conf" = {
+        format = "binary";
+        sopsFile = ../../secrets/proton-nl.conf;
+        owner = "delta";
+      };
+      "proton-no.conf" = {
+        format = "binary";
+        sopsFile = ../../secrets/proton-no.conf;
+        owner = "delta";
+      };
+      "proton-pl.conf" = {
+        format = "binary";
+        sopsFile = ../../secrets/proton-pl.conf;
+        owner = "delta";
+      };
     };
 
     templates = {

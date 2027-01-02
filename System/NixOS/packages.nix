@@ -113,6 +113,8 @@
       inputs.terminal-rain.packages.${stdenv.hostPlatform.system}.terminal-rain-lightning
       gtk3
 
+      inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.terminal-browser
+
     ];
   };
 

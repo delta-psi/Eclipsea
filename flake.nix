@@ -140,6 +140,9 @@
     # Vortix 
     vortix.url = "github:Harry-kp/vortix";
 
+    # LLM-Agents 
+    llm-agents.url = "github:numtide/llm-agents.nix";
+
   };
 
   outputs = 
@@ -165,6 +168,7 @@
       mandible,
       pi, 
       vortix,
+      llm-agents, 
 			... 
     }: 
     let 
@@ -192,19 +196,19 @@
           hostName, 
           hostHomeDir ? hostName, 
           system, 
-          isDarwin ? false, 
+          darwin ? false, 
           isLaptop ? false, 
           extraSystemModules ? [ ],
           extraHmModules ? [ ],
         }:
         let 
-          systemFn = if isDarwin then nix-darwin.lib.darwinSystem else nixpkgs.lib.nixosSystem;
-          hmModule = if isDarwin then home-manager.darwinModules.home-manager else home-manager.nixosModules.home-manager;
+          systemFn = if darwin then nix-darwin.lib.darwinSystem else nixpkgs.lib.nixosSystem;
+          hmModule = if darwin then home-manager.darwinModules.home-manager else home-manager.nixosModules.home-manager;
         in
         systemFn {
           inherit system ;
           specialArgs = { 
-            inherit inputs isLaptop isDarwin; 
+            inherit inputs isLaptop darwin; 
             machine = hostName;
           };
 
@@ -212,7 +216,7 @@
             (./Machines + "/${hostHomeDir}/configuration.nix")
             { nixpkgs.config.allowUnfree = true; }
           ]
-          ++ (if isDarwin then commonDarwinModules else commonNixOSModules)
+          ++ (if darwin then commonDarwinModules else commonNixOSModules)
           ++ extraSystemModules
           ++ [
             hmModule
@@ -225,19 +229,19 @@
                   backupFileExtension = "backup";
                   overwriteBackup = true;
                   extraSpecialArgs = {
-                    inherit inputs isLaptop isDarwin;
+                    inherit inputs isLaptop darwin;
                     machine = hostName;
                     githubTokenPath = config.sops.secrets.github_token.path;
                   };
                   users = {
                     ${user}.imports = commonHmModules ++ extraHmModules ++ [
-                      (if isDarwin then ./Home/darwin-home.nix else ./Home/home.nix)
+                      (if darwin then ./Home/darwin-home.nix else ./Home/home.nix)
                     ];
                   # } 
-                    #// lib.optionalAttrs isDarwin {
+                    #// lib.optionalAttrs darwin {
                     # test.imports = [ ./MARI/mari-home.nix ];
                   };
-                  # (if isDarwin then users.test.imports = [ ./MARI/mari-home.nix ] else null)
+                  # (if darwin then users.test.imports = [ ./MARI/mari-home.nix ] else null)
                   # users.test.imports = [ ./MARI/mari-home.nix ];
                   # users.test.isNoramlUser = true;
                   # users.test.group = "MARI";
@@ -266,7 +270,7 @@
           hostName = "mu";
           hostHomeDir = "Mu";
           system = "aarch64-darwin";
-          isDarwin = true;
+          darwin = true;
         };
       };
     };
